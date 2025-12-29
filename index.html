@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        confetti: {
+                            '0%': { transform: 'translateY(-100px) rotate(0deg)' },
+                            '100%': { transform: 'translateY(100vh) rotate(360deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark night sky background with subtle animation */
+        body {
+            background:
+                radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            animation: skyPulse 15s ease-in-out infinite;
+        }
+
+        @keyframes skyPulse {
+
+            0%,
+            100% {
+                background-color: #090A0F;
+            }
+
+            50% {
+                background-color: #0f111a;
+            }
+        }
+
+        /* Add twinkling stars */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(2px 2px at 20px 30px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 80px 40px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 200px 100px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 300px 50px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 400px 80px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 500px 30px, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 600px 70px, #fff, rgba(0, 0, 0, 0));
+            background-size: 650px 650px;
+            animation: twinkle 5s infinite;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Update the confetti container to be more subtle */
+        #confetti-container {
+            opacity: 0.7;
+        }
+
+        /* Make the main popup stand out better on dark background */
+        .bg-white\\/90 {
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Update text colors for better contrast */
+        .text-gray-800 {
+            color: #1f2937;
+        }
+
+        .text-gray-600 {
+            color: #4b5563;
+
+        }
+
+        /* Star styles for the name */
+        .star {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            transform: translate(calc(var(--x) * 30px), calc(var(--y) * 30px));
+            animation: starPulse 2s infinite alternate;
+            opacity: 0.9;
+            z-index: 1;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes starPulse {
+            0% {
+                opacity: 0.7;
+                transform: translate(calc(var(--x) * 30px), calc(var(--y) * 30px)) scale(0.8);
+                box-shadow: 0 0 5px 1px rgba(255, 255, 255, 0.6);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(calc(var(--x) * 30px), calc(var(--y) * 30px)) scale(1.2);
+                box-shadow: 0 0 20px 3px rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        /* Adjust the name container */
+        .star-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1.2);
+            z-index: 1;
+            width: 90%;
+            max-width: 800px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        /* Position each letter container */
+        .letter-container {
+            position: relative;
+            width: 120px;
+            height: 160px;
+            margin: 0 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Adjust letter positions */
+        .letter-container:nth-child(1) {
+            transform: rotate(-5deg);
+        }
+
+        /* C */
+        .letter-container:nth-child(2) {
+            transform: rotate(2deg);
+        }
+
+        /* A */
+        .letter-container:nth-child(3) {
+            transform: rotate(-3deg);
+        }
+
+        /* R */
+        .letter-container:nth-child(4) {
+            transform: rotate(1deg);
+        }
+
+        /* L */
+        .letter-container:nth-child(5) {
+            transform: rotate(-2deg);
+        }
+
+        /* A */
+
+        /* Add hover effect */
+        .letter-container:hover {
+            transform: scale(1.1) !important;
+            z-index: 2;
+        }
+
+        .letter-container:hover .star {
+            animation: starPulse 0.5s infinite alternate;
+            background: #ffeb3b;
+            box-shadow: 0 0 15px 5px rgba(255, 235, 59, 0.8);
+        }
+
+        /* Moon */
+        .moon {
+            position: fixed;
+            top: 10%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            background: #f5f3ce;
+            border-radius: 50%;
+            box-shadow: 0 0 40px 5px rgba(245, 243, 206, 0.4);
+            z-index: 0;
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 20px;
+            height: 20px;
+            background: #e0dcc0;
+            border-radius: 50%;
+            box-shadow:
+                30px -10px 0 -5px #e0dcc0,
+                10px 30px 0 -2px #e0dcc0,
+                40px 20px 0 -8px #e0dcc0,
+                20px 50px 0 -5px #e0dcc0;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Moon -->
+    <div class="moon"></div>
+    <!-- Background Elements -->
+    <!-- <div id="confetti-container" class="fixed inset-0 overflow-hidden pointer-events-none"></div> -->
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none">
+        <div class="relative w-full h-full">
+            <!-- Star pattern forming "Carla" -->
+            <div class="star-container">
+                <!-- Letter C -->
+                <div class="letter-container">
+                    <div class="star" style="--x: 0; --y: 0;"></div>
+                    <div class="star" style="--x: 1; --y: 0;"></div>
+                    <div class="star" style="--x: 2; --y: 0;"></div>
+                    <div class="star" style="--x: 0; --y: 1;"></div>
+                    <div class="star" style="--x: 0; --y: 2;"></div>
+                    <div class="star" style="--x: 1; --y: 2;"></div>
+                    <div class="star" style="--x: 2; --y: 2;"></div>
+                </div>
+                <!-- Letter A -->
+                <div class="letter-container">
+                    <div class="star" style="--x: 1; --y: 0;"></div>
+                    <div class="star" style="--x: 0; --y: 1;"></div>
+                    <div class="star" style="--x: 2; --y: 1;"></div>
+                    <div class="star" style="--x: 0; --y: 2;"></div>
+                    <div class="star" style="--x: 1; --y: 2;"></div>
+                    <div class="star" style="--x: 2; --y: 2;"></div>
+                </div>
+                <!-- Letter R -->
+                <div class="letter-container">
+                    <div class="star" style="--x: 0; --y: 0;"></div>
+                    <div class="star" style="--x: 1; --y: 0;"></div>
+                    <div class="star" style="--x: 2; --y: 0;"></div>
+                    <div class="star" style="--x: 0; --y: 1;"></div>
+                    <div class="star" style="--x: 2; --y: 1;"></div>
+                    <div class="star" style="--x: 0; --y: 2;"></div>
+                    <div class="star" style="--x: 1; --y: 2;"></div>
+                </div>
+                <!-- Letter L -->
+                <div class="letter-container">
+                    <div class="star" style="--x: 0; --y: 0;"></div>
+                    <div class="star" style="--x: 0; --y: 1;"></div>
+                    <div class="star" style="--x: 0; --y: 2;"></div>
+                    <div class="star" style="--x: 1; --y: 2;"></div>
+                    <div class="star" style="--x: 2; --y: 2;"></div>
+                </div>
+                <!-- Letter A -->
+                <div class="letter-container">
+                    <div class="star" style="--x: 1; --y: 0;"></div>
+                    <div class="star" style="--x: 0; --y: 1;"></div>
+                    <div class="star" style="--x: 2; --y: 1;"></div>
+                    <div class="star" style="--x: 0; --y: 2;"></div>
+                    <div class="star" style="--x: 1; --y: 2;"></div>
+                    <div class="star" style="--x: 2; --y: 2;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Popup -->
+    <div
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden w-full max-w-md transform transition-all duration-500 animate__animated animate__fadeInUp">
+        <div class="relative">
+            <!-- Decorative Elements -->
+            <div class="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400 rounded-full opacity-20"></div>
+            <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-pink-400 rounded-full opacity-20"></div>
+
+            <!-- Content -->
+            <div class="relative z-10 p-8 text-center">
+                <div class="mb-6 animate-bounce-slow">
+                    <span class="text-6xl">🎉</span>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Happy New Year!</h1>
+                <p class="text-gray-600 mb-6">May the year ahead bring meaningful moments, exciting opportunities, and success in everything you pursue.</p>
+
+                <div class="bg-gradient-to-r from-pink-500 to-yellow-500 p-0.5 rounded-full mb-6 animate-pulse-slow">
+                    <div class="bg-white rounded-full p-4">
+                        <p class="text-gray-800 font-medium">"Cheers to new beginnings and endless possibilities!"</p>
+                    </div>
+                </div>
+
+                <button id="celebrateBtn"
+                    class="w-full bg-gradient-to-r from-pink-500 to-yellow-500 hover:from-pink-600 hover:to-yellow-600 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Let's Celebrate! �
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        let fireworksInterval;
+        let fireworksActive = false;
+
+        // Big slow rising firework effect
+        function createBigFirework() {
+            if (!fireworksActive) return;
+
+            // Create a rising firework
+            const firework = document.createElement('div');
+            firework.style.position = 'fixed';
+            firework.style.width = '8px';
+            firework.style.height = '16px';
+            firework.style.background = 'white';
+            firework.style.borderRadius = '50%';
+            firework.style.boxShadow = '0 0 10px 2px white';
+            firework.style.left = Math.random() * 100 + 'vw';
+            firework.style.bottom = '0';
+            firework.style.transform = 'translateY(100%)';
+            firework.style.zIndex = '1000';
+            document.body.appendChild(firework);
+
+            // Animate the firework rising
+            const duration = 2000 + Math.random() * 2000; // 2-4 seconds to rise
+            const targetY = Math.random() * 30 + 30; // 30-60% from top
+
+            firework.animate([
+                { transform: 'translateY(100%)', opacity: 1 },
+                { transform: `translateY(calc(-${targetY}vh - 16px))`, opacity: 1 },
+                { transform: `translateY(calc(-${targetY}vh - 16px)) scale(0)`, opacity: 0 }
+            ], {
+                duration: duration,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            }).onfinish = () => {
+                firework.remove();
+                if (fireworksActive) {
+                    // Create explosion at the top
+                    createFireworkExplosion(
+                        parseFloat(firework.style.left) / 100, // x position
+                        (100 - targetY) / 100, // y position
+                        Math.random() * 30 + 50 // particle count
+                    );
+                }
+            };
+
+            // Schedule next firework
+            if (fireworksActive) {
+                setTimeout(createBigFirework, 1000 + Math.random() * 2000);
+            }
+        }
+        function createCarlaFirework(x, y) {
+        // Create a container for the CARLA text
+        const carlaText = document.createElement('div');
+        carlaText.style.position = 'fixed';
+        carlaText.style.left = `${x * 100}%`;
+        carlaText.style.top = `${y * 100}%`;
+        carlaText.style.transform = 'translate(-50%, -50%) scale(0)';
+        carlaText.style.fontSize = '48px';
+        carlaText.style.fontWeight = 'bold';
+        carlaText.style.color = '#FFD700'; // Gold color
+        carlaText.style.textShadow = '0 0 10px #FF69B4, 0 0 20px #FF69B4, 0 0 30px #FF69B4';
+        carlaText.style.zIndex = '1001';
+        carlaText.style.fontFamily = 'Arial, sans-serif';
+        carlaText.style.letterSpacing = '4px';
+        carlaText.textContent = 'CARLALING';
+        
+        document.body.appendChild(carlaText);
+        // Animate the text
+        carlaText.animate([
+            { transform: 'translate(-50%, -50%) scale(0)', opacity: 0 },
+            { transform: 'translate(-50%, -50%) scale(1.2)', opacity: 1, offset: 0.3 },
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.8 },
+            { transform: 'translate(-50%, -50%) scale(0.8)', opacity: 0 }
+        ], {
+            duration: 3000,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+        }).onfinish = () => {
+            carlaText.remove();
+        };
+        // Add some extra sparkles around the text
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                confetti({
+                    particleCount: 5,
+                    angle: 360 * Math.random(),
+                    spread: 180,
+                    origin: { x: x + (Math.random() * 0.4 - 0.2), y: y + (Math.random() * 0.4 - 0.2) },
+                    colors: ['#FFD700', '#FF69B4', '#FFFFFF'],
+                    shapes: ['circle'],
+                    gravity: 0.2,
+                    ticks: 100,
+                    scalar: 1.5,
+                    zIndex: 1000
+                });
+            }, i * 50);
+        }
+    }
+
+        function createFireworkExplosion(x, y, particleCount) {
+            // Updated color sets with lighter, more vibrant colors
+            if (Math.random() < 0.2) {
+        createCarlaFirework(x, y);
+        return; // Skip the regular explosion
+    }
+            const colorSets = [
+                // Single color sets (lighter variants)
+                ['#FF6B6B'], // Light Red
+                ['#4D96FF'], // Light Blue
+                ['#6BCB77'], // Light Green
+                ['#9C51E0'], // Light Purple
+                ['#FF9F45'], // Light Orange
+                ['#D862BC'], // Light Pink
+                ['#3DC7BE'], // Light Teal
+                ['#FFE162'], // Light Yellow
+                // Mixed color sets (pastel)
+                ['#FF9F9F', '#FFD6A5', '#FDFFB6'], // Pastel Red-Orange-Yellow
+                ['#A0C4FF', '#BDB2FF', '#FFC6FF'], // Pastel Blue-Purple-Pink
+                ['#CAFFBF', '#9BF6FF', '#A0C4FF'], // Pastel Green-Cyan-Blue
+                ['#FFADAD', '#FFD6A5', '#FDFFB6'], // Pastel Red-Orange-Yellow 2
+                'random'
+            ];
+
+            // Select a random color set
+            let selectedColors = colorSets[Math.floor(Math.random() * colorSets.length)];
+
+            // If 'random' is selected, generate a random pastel color set
+            if (selectedColors === 'random') {
+                const getRandomPastelColor = () => {
+                    // Generate pastel colors by mixing with white
+                    const r = Math.floor(Math.random() * 155 + 100).toString(16);
+                    const g = Math.floor(Math.random() * 155 + 100).toString(16);
+                    const b = Math.floor(Math.random() * 155 + 100).toString(16);
+                    return `#${r}${g}${b}`;
+                };
+                selectedColors = [getRandomPastelColor(), getRandomPastelColor(), getRandomPastelColor()];
+            }
+
+            confetti({
+                particleCount: particleCount,
+                angle: 90,
+                spread: 360,
+                startVelocity: 30,
+                origin: { x: x, y: y },
+                colors: selectedColors,
+                shapes: ['circle', 'square'],
+                gravity: 0.5,
+                ticks: 200,
+                scalar: 1.5,
+                zIndex: 1001
+            });
+        }
+        // function createFireworkExplosion(x, y, particleCount) {
+        //     // Array of possible color sets
+        //     const colorSets = [
+        //         // Single color sets (dark variants)
+        //         ['#8B0000'], // Dark Red
+        //         ['#00008B'], // Dark Blue
+        //         ['#006400'], // Dark Green
+        //         ['#4B0082'], // Indigo
+        //         ['#FF8C00'], // Dark Orange
+        //         ['#8B008B'], // Dark Magenta
+        //         ['#008B8B'], // Dark Cyan
+        //         ['#FFD700'], // Gold
+        //         // Mixed color sets
+        //         ['#FF0000', '#FF7F00', '#FFFF00'], // Red-Orange-Yellow
+        //         ['#0000FF', '#4B0082', '#9400D3'], // Blue-Indigo-Violet
+        //         ['#00FF00', '#00FFFF', '#0000FF'], // Green-Cyan-Blue
+        //         ['#FF00FF', '#0000FF', '#FF0000'], // Magenta-Blue-Red
+        //         // Random mixed colors (will be generated)
+        //         'random'
+        //     ];
+
+        //     // Select a random color set
+        //     let selectedColors = colorSets[Math.floor(Math.random() * colorSets.length)];
+
+        //     // If 'random' is selected, generate a random color set
+        //     if (selectedColors === 'random') {
+        //         const getRandomColor = () => {
+        //             const colors = ['00', '33', '66', '99', 'CC', 'FF'];
+        //             const r = colors[Math.floor(Math.random() * 6)];
+        //             const g = colors[Math.floor(Math.random() * 6)];
+        //             const b = colors[Math.floor(Math.random() * 3) + 3]; // Brighter colors
+        //             return `#${r}${g}${b}`;
+        //         };
+        //         selectedColors = [getRandomColor(), getRandomColor(), getRandomColor()];
+        //     }
+
+        //     confetti({
+        //         particleCount: particleCount,
+        //         angle: 90,
+        //         spread: 360,
+        //         startVelocity: 30,
+        //         origin: { x: x, y: y },
+        //         colors: selectedColors, // Use the selected color set
+        //         shapes: ['circle', 'square'],
+        //         gravity: 0.5,
+        //         ticks: 200,
+        //         scalar: 1.5,
+        //         zIndex: 1001
+        //     });
+        // }    
+        // function createFireworkExplosion(x, y, particleCount) {
+        //     const colors = ['#ff0000'];
+
+        //     confetti({
+        //         particleCount: particleCount,
+        //         angle: 90,
+        //         spread: 360,
+        //         startVelocity: 30,
+        //         origin: { x: x, y: y },
+        //         colors: colors,
+        //         shapes: ['circle', 'square'],
+        //         gravity: 0.5,
+        //         ticks: 200,
+        //         scalar: 1.5,
+        //         zIndex: 1001
+        //     });
+        // }
+
+        // Regular fireworks effect
+        function createFireworks() {
+            if (!fireworksActive) return;
+
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = {
+                startVelocity: 30,
+                spread: 360,
+                ticks: 60,
+                zIndex: 1000,
+                gravity: 0.5,
+                scalar: 1.2
+            };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(() => {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0 || !fireworksActive) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                // Launch from left edge
+                // Launch from left edge
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: 1 },
+                    colors: ['#FF6B6B', '#4D96FF', '#6BCB77', '#9C51E0', '#FF9F45', '#D862BC', '#3DC7BE', '#FFE162'],
+                    shapes: ['circle', 'square'],
+                    angle: randomInRange(55, 125)
+                });
+                // Launch from right edge
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: 1 },
+                    colors: ['#FF9F9F', '#A0C4FF', '#CAFFBF', '#BDB2FF', '#FFD6A5', '#FDFFB6', '#9BF6FF', '#FFC6FF'],
+                    shapes: ['circle', 'square'],
+                    angle: randomInRange(55, 125)
+                });
+
+            }, 250);
+        }
+
+        function toggleFireworks() {
+            const button = document.getElementById('celebrateBtn');
+            const card = document.querySelector('.bg-white\\/90');
+            const isStarting = !fireworksActive;
+            fireworksActive = true; // Keep fireworks active
+
+            if (isStarting) {
+                button.classList.add('ring-4', 'ring-yellow-400');
+                button.textContent = 'Stop Fireworks 🎇';
+                // Hide the card with a smooth transition
+                card.style.transition = 'opacity 0.5s ease';
+                card.style.opacity = '0';
+                // Start the fireworks after the card fades out
+                setTimeout(() => {
+                    card.style.display = 'none';
+                    createBigFirework();
+                    createFireworks();
+                }, 500);
+            } else {
+                // Just hide the card, don't stop fireworks
+                card.style.transition = 'opacity 0.5s ease';
+                card.style.display = '';
+                card.style.opacity = '1';
+            }
+        }
+        // Initialize celebrate button
+        document.getElementById('celebrateBtn').addEventListener('click', function () {
+            if (!fireworksActive) {
+                toggleFireworks();
+                // Close popup after a delay if needed
+                setTimeout(closePopup, 5000);
+            } else {
+                closePopup();
+            }
+        });
+
+        // Close popup function
+        function closePopup() {
+            const popup = document.querySelector('.animate__fadeInUp') || document.querySelector('.bg-white/90');
+            if (popup) {
+                popup.classList.remove('animate__fadeInUp');
+                popup.classList.add('animate__fadeOutDown');
+                setTimeout(() => {
+                    popup.style.display = 'none';
+                }, 500);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#f9a8d4', '#93c5fd', '#86efac', '#fde68a', '#c7d2fe'];
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(confetti);
+            }
+        }
+
+        // Initialize effects when page loads
+        window.onload = function () {
+            createConfetti();
+        };
+    </script>
+</body>
+
+</html>
